@@ -1,6 +1,6 @@
 # Release notes: a push to main refreshes the draft release from the merged PRs' labels; a manual run publishes it
 # as the organisation's release App, whose tag push starts ci.yml on the release image. Shared workflow and
-# configuration of thomas-lg-lab/.github; the App's credentials are organisation secrets (secrets: inherit).
+# configuration of thomas-lg-lab/.github; the App's credentials are organisation secrets, the only two passed to it.
 name: Release Drafter
 
 on:
@@ -25,8 +25,10 @@ jobs:
     permissions:
       contents: write
       pull-requests: read
-    secrets: inherit
-    uses: thomas-lg-lab/.github/.github/workflows/release-drafter.yml@21ff202fae4e0f07d7f18b710022abc2d5004f96 # v2.0.0
+    uses: thomas-lg-lab/.github/.github/workflows/release-drafter.yml@412d098bcd7b8dcfbddf2e15b09fd42d770b2f37 # v2.6.0
     with:
       publish: ${{ github.event_name == 'workflow_dispatch' }}
       dry-run: ${{ inputs.dry-run == true }}
+    secrets:
+      RELEASE_APP_CLIENT_ID: ${{ secrets.RELEASE_APP_CLIENT_ID }}
+      RELEASE_APP_PRIVATE_KEY: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
