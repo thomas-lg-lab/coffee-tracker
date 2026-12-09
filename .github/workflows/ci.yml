@@ -207,6 +207,6 @@ jobs:
       packages: write
       id-token: write
       attestations: write
-    uses: thomas-lg-lab/.github/.github/workflows/container-image.yml@21ff202fae4e0f07d7f18b710022abc2d5004f96 # v2.0.0
+    uses: thomas-lg-lab/.github/.github/workflows/container-image.yml@24bb18914c5754c378c29d42dae45dac25eadc60 # v2.6.1
     with:
       verify-arm64: true
