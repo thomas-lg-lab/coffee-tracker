@@ -256,7 +256,8 @@
           "options": {
             "buildTarget": "app:build",
             "tsConfig": "tsconfig.spec.json",
-            "include": ["**/*.spec.ts"]
+            "include": ["**/*.spec.ts"],
+            "runnerConfig": "vitest-base.config.mts"
           }
         }
       }
