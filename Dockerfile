@@ -1,4 +1,4 @@
-# syntax=docker/dockerfile:1
+# syntax=docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
 # Production image: build the Angular app, publish the API, and serve the SPA
 # same-origin from the API on :8080. Built for linux/amd64 and linux/arm64.
 
@@ -6,7 +6,7 @@
 # Pinned to the BUILD platform, not the target: this stage emits static files, which have
 # no architecture. Letting it follow the target would run the whole Angular build under
 # QEMU for an arm64 image, for bytes that would come out identical.
-# node:24-slim -- keep in step with ci.yml's node-version and the devcontainer's node
+# node:26-slim -- keep in step with ci.yml's node-version and the devcontainer's node
 # feature. 24 is the current LTS. Majors are pinned deliberately, not by parity: the gate
 # is frontend/package.json's engines (^20.19 || ^22.12 || ^24, i.e. Angular's supported
 # range) plus LTS status -- an even major is still "Current" until the October of its
@@ -45,7 +45,7 @@ RUN npx ng build app --configuration production
 # fails --locked-mode with NU1004, because the committed lock files carry no runtime
 # identifiers. Emulating this stage would cost minutes per build for no difference in
 # output.
-FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:10.0@sha256:212fe4cb74627d5adf9817a4088906ae3edff1bd853bb27565d4b46731efe61e AS api
+FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:11.0@sha256:6a14ece77c00a311b43289dd63ba7ae5aec70242374648fb9c32e629a1434f7d AS api
 WORKDIR /src
 # Restore in its own layer (cached until a manifest or lock file changes), the same shape
 # as the npm restore in stage 1, otherwise every edit to any .cs file re-resolves and
@@ -66,7 +66,7 @@ RUN dotnet publish backend/CoffeeTracker.Api/CoffeeTracker.Api.csproj -c Release
 # mcr.microsoft.com/dotnet/aspnet:10.0
 # The only stage that follows the target platform, and the only one that needs to: the
 # apt packages below (tesseract, gosu, curl) are the image's native dependencies.
-FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:1a48394b6f29d3a32c79d9edecd4abda0ecbe8776d567dbfc4590ed6979c740c AS runtime
+FROM mcr.microsoft.com/dotnet/aspnet:11.0@sha256:ec42ae2b180bd5ac1bb71d9aa746edacde13428a75ebc4d859917742a63edc30 AS runtime
 # Two OCR engines, both driven by shelling out and piping the image over stdin.
 #
 # RapidOCR (PP-OCR on onnxruntime) is the default, and it is what costs the size here:

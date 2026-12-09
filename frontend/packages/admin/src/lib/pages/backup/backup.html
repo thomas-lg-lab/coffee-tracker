@@ -47,8 +47,7 @@
       @if (store.staged(); as staged) {
         <p class="text-sm font-semibold text-ink">
           Replace the catalog with {{ staged.backup.coffees.length }} coffee(s) from
-          <span class="font-mono font-normal">{{ staged.fileName }}</span
-          >?
+          <span class="font-mono font-normal">{{ staged.fileName }}</span>?
         </p>
         <div class="mt-3 flex items-center gap-2">
           <!-- aria-disabled rather than `disabled`: pick() puts focus here, and

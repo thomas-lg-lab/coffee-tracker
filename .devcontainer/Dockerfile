@@ -1,11 +1,11 @@
 # Dev container image for Coffee Tracker.
-# Base: Microsoft's .NET 10 dev container image, UBUNTU 24.04 "Noble"
+# Base: Microsoft's .NET 11 dev container image, UBUNTU 24.04 "Noble"
 # (.NET 10 moved off Debian; there is no 1-10.0-bookworm/trixie release tag).
-# Ships the .NET 10 SDK + the `vscode` non-root user. Node + Angular CLI are
+# Ships the .NET 11 SDK + the `vscode` non-root user. Node + Angular CLI are
 # layered via the devcontainer Node feature + post-create.sh; this Dockerfile
 # only adds the OCR engines that features can't.
 # Fallback tag if 1-10.0 ever fails: 1-10.0-noble.
-FROM mcr.microsoft.com/devcontainers/dotnet:10.0
+FROM mcr.microsoft.com/devcontainers/dotnet:11.0@sha256:e1ad6d87ed91afc347d9efd214531268f0f83bace13a9309ccdf162dd2876bf5
 
 # The base image ships a yarn apt source whose GPG signing key has rotated,
 # so `apt-get update` hard-fails on dl.yarnpkg.com ("NO_PUBKEY ... repository

@@ -26,7 +26,7 @@ to "fix" one, read the comment first:
   anonymous pre-sign-in endpoint, and routing it through a use case would make every
   unauthenticated caller construct the auth stack to read two booleans.
 
-`backend/Directory.Build.props` carries the shared build settings: `net10.0`, nullable,
+`backend/Directory.Build.props` carries the shared build settings: `net11.0`, nullable,
 .NET analyzers, `TreatWarningsAsErrors` in **Release** only (CI builds Release), and
 NuGet lock files.
 

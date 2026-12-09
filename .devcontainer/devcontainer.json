@@ -5,7 +5,7 @@
   // so the build context is the whole workspace.
   "build": { "dockerfile": "Dockerfile", "context": ".." },
   "features": {
-    // Node 24 (LTS) + npm, layered on top of the .NET 10 SDK base image. Keep the
+    // Node 26 (LTS) + npm, layered on top of the .NET 11 SDK base image. Keep the
     // version in step with the Dockerfile and ci.yml.
     "ghcr.io/devcontainers/features/node:2": { "version": "26.14.0" },
     // Claude Code CLI (npm-based, so it needs the Node feature above).
