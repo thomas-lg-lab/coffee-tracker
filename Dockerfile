@@ -6,12 +6,12 @@
 # Pinned to the BUILD platform, not the target: this stage emits static files, which have
 # no architecture. Letting it follow the target would run the whole Angular build under
 # QEMU for an arm64 image, for bytes that would come out identical.
-# node:24-slim -- keep in step with ci.yml's node-version and the devcontainer's node
+# node:26-slim -- keep in step with ci.yml's node-version and the devcontainer's node
 # feature. 24 is the current LTS. Majors are pinned deliberately, not by parity: the gate
 # is frontend/package.json's engines (^20.19 || ^22.12 || ^24, i.e. Angular's supported
 # range) plus LTS status -- an even major is still "Current" until the October of its
 # release year. Renovate ignores node majors here; move all three references at once.
-FROM --platform=$BUILDPLATFORM node:24-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f AS web
+FROM --platform=$BUILDPLATFORM node:26-slim@sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389 AS web
 WORKDIR /web
 # Restore deps in their own layer (cached until a manifest changes). This is an npm
 # workspaces repo, so `npm ci` needs every member's package.json present up front;
