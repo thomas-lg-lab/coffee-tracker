@@ -32,7 +32,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
-          dotnet-version: 10.0.x
+          dotnet-version: 11.0.101
       # Cache the global NuGet package store, keyed on the committed lock files so the
       # key changes exactly when a resolved dependency changes.
       - name: Cache NuGet packages
@@ -80,7 +80,7 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           shopt -s nullglob
-          cards=(backend/CoffeeTracker.Tests/bin/Release/net10.0/ocr-benchmark-*.md)
+          cards=(backend/CoffeeTracker.Tests/bin/Release/net11.0/ocr-benchmark-*.md)
           if [ ${#cards[@]} -eq 0 ]; then
             echo "OCR benchmark did not run (no scorecard produced)." >> "$GITHUB_STEP_SUMMARY"
           else
@@ -139,7 +139,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
-          dotnet-version: 10.0.x
+          dotnet-version: 11.0.101
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24

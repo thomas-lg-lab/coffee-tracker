@@ -48,7 +48,7 @@ about when anything lands.
   which you copy the same way you copy anything else off it.
 
 ## Stack
-- **Backend:** ASP.NET Core Web API (.NET 10), EF Core + SQLite (WAL mode),
+- **Backend:** ASP.NET Core Web API (.NET 11), EF Core + SQLite (WAL mode),
   ASP.NET Core Identity + JWT.
 - **Frontend:** Angular 22 (standalone components, signals, Signal Forms),
   shipped as an installable PWA.
