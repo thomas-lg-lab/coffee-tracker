@@ -18,6 +18,6 @@ jobs:
   cleanup:
     permissions:
       packages: write
-    uses: thomas-lg-lab/.github/.github/workflows/registry-cleanup.yml@21ff202fae4e0f07d7f18b710022abc2d5004f96 # v2.0.0
+    uses: thomas-lg-lab/.github/.github/workflows/registry-cleanup.yml@24bb18914c5754c378c29d42dae45dac25eadc60 # v2.6.1
     with:
       dry-run: ${{ inputs.dry-run == true }}
