@@ -80,7 +80,7 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           shopt -s nullglob
-          cards=(backend/CoffeeTracker.Tests/bin/Release/net10.0/ocr-benchmark-*.md)
+          cards=(backend/CoffeeTracker.Tests/bin/Release/net11.0/ocr-benchmark-*.md)
           if [ ${#cards[@]} -eq 0 ]; then
             echo "OCR benchmark did not run (no scorecard produced)." >> "$GITHUB_STEP_SUMMARY"
           else

@@ -3,7 +3,7 @@
   <!-- Shared build settings for every backend project. Individual csproj files only
        declare what is unique to them (package/project references, SDK type, IsPackable). -->
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
 
