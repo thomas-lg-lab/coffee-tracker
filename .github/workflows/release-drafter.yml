@@ -25,8 +25,9 @@ jobs:
     permissions:
       contents: write
       pull-requests: read
-    uses: thomas-lg-lab/.github/.github/workflows/release-drafter.yml@24bb18914c5754c378c29d42dae45dac25eadc60 # v2.6.1
+    uses: thomas-lg-lab/.github/.github/workflows/release-drafter.yml@640c7d42072d9374e60254e30c9bb020a8a4a5d4 # v2.7.0
     with:
+      environment: publish
       publish: ${{ github.event_name == 'workflow_dispatch' }}
       dry-run: ${{ inputs.dry-run == true }}
     secrets:
